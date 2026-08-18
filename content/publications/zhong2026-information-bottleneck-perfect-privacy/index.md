@@ -13,7 +13,7 @@ editPost:
 
 ##### Download
 
-+ [Paper](paper1.pdf)
++ <a href="zhong2026_information_bottleneck_perfect_privacy.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
 <!-- + [Online appendix](appendix1.pdf) -->
 <!-- + [Code and data](https://github.com/pmichaillat/feru) -->
 

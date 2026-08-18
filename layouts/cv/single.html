@@ -1,0 +1,104 @@
+{{- define "main" }}
+
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title entry-hint-parent">
+      {{ .Title }}
+      {{- if .Draft }}
+      <span class="entry-hint" title="Draft">
+        <svg xmlns="http://www.w3.org/2000/svg" height="42" viewBox="0 -960 960 960" fill="currentColor">
+          <path
+            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+        </svg>
+      </span>
+      {{- end }}
+    </h1>
+    {{- if not (.Param "hideMeta") }}
+    <div class="post-meta">
+      {{- partial "post_meta.html" . -}}
+      {{- partial "translation_list.html" . -}}
+      {{- partial "edit_post.html" . -}}
+      {{- partial "post_canonical.html" . -}}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="cv-layout">
+    <nav class="cv-nav" aria-label="CV sections"></nav>
+    <div class="cv-main post-content">
+      {{- if not (.Param "disableAnchoredHeadings") }}
+      {{- partial "anchored_headings.html" .Content -}}
+      {{- else }}{{ .Content }}{{ end }}
+    </div>
+  </div>
+  {{- end }}
+</article>
+
+<script>
+  (() => {
+    const nav = document.querySelector(".cv-nav");
+    const main = document.querySelector(".cv-main");
+    if (!nav || !main) return;
+
+    const headings = Array.from(main.querySelectorAll("h2[id]"));
+    main.querySelectorAll("h3").forEach((heading) => {
+      const text = heading.textContent.trim();
+      if (!text.includes(" | ")) return;
+
+      const [title, date] = text.split(" | ");
+      heading.innerHTML = "";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "cv-heading-title";
+      titleSpan.textContent = title.trim();
+
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "cv-heading-date";
+      dateSpan.textContent = date.trim();
+
+      heading.append(titleSpan, dateSpan);
+    });
+
+    if (!headings.length) {
+      nav.hidden = true;
+      return;
+    }
+
+    headings.forEach((heading) => {
+      const link = document.createElement("a");
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent.trim();
+      nav.appendChild(link);
+    });
+
+    const links = Array.from(nav.querySelectorAll("a"));
+
+    const setActive = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const pageBottom = document.documentElement.scrollHeight - 4;
+      const isAtBottom = scrollBottom >= pageBottom;
+      const offset = window.innerHeight * 0.28;
+      let current = isAtBottom ? headings[headings.length - 1] : headings[0];
+
+      if (!isAtBottom) {
+        headings.forEach((heading) => {
+          if (heading.getBoundingClientRect().top <= offset) {
+            current = heading;
+          }
+        });
+      }
+
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+      });
+    };
+
+    setActive();
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("resize", setActive);
+  })();
+</script>
+
+{{- end }}{{/* end main */}}

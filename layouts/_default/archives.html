@@ -13,18 +13,25 @@
 <div class="archive-year">
   {{- $year := replace .Key "0001" "" }}
   <h2 class="archive-year-header" id="{{ $year }}">
-    <a class="archive-header-link" href="#{{ $year }}">
-      {{- $year -}}
-    </a>
+    {{- $year -}}
+  </h2>
   {{- range .Pages.GroupByDate "January" }}
+  {{- $monthName := .Key }}
+  {{- $monthPages := where .Pages "Kind" "page" }}
   <div class="archive-month">
-    <h3 class="archive-month-header" id="{{ $year }}-{{ .Key }}">
-      <a class="archive-header-link" href="#{{ $year }}-{{ .Key }}">
-        {{- .Key -}}
+    <h3 class="archive-month-header" id="{{ $year }}-{{ $monthName }}">
+      {{- if eq (len $monthPages) 1 }}
+      {{- with index $monthPages 0 }}
+      <a class="archive-header-link" href="{{ .Permalink }}">
+        {{- $monthName -}}
       </a>
+      {{- end }}
+      {{- else }}
+      {{- $monthName -}}
+      {{- end }}
     </h3>
     <div class="archive-posts">
-      {{- range .Pages }}
+      {{- range $monthPages }}
       {{- if eq .Kind "page" }}
       <div class="archive-entry">
         <h3 class="archive-entry-title entry-hint-parent">
