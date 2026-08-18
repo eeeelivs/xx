@@ -2,7 +2,10 @@
     {{- with site.Params.profileMode }}
     <div class="profile_inner">
         {{- if .imageUrl -}}
-        <img class="profile-image" draggable="false" src="{{ .imageUrl | absURL }}" data-light-src="{{ .imageUrl | absURL }}" data-dark-src="{{ .imageDarkUrl | default .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
+        {{- $imageVersion := "transparent-1" }}
+        {{- $lightImage := .imageUrl | absURL }}
+        {{- $darkImage := (.imageDarkUrl | default .imageUrl) | absURL }}
+        <img class="profile-image" draggable="false" src="{{ printf "%s?v=%s" $lightImage $imageVersion }}" data-light-src="{{ printf "%s?v=%s" $lightImage $imageVersion }}" data-dark-src="{{ printf "%s?v=%s" $darkImage $imageVersion }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
             height="{{ .imageHeight | default 150 }}" width="{{ .imageWidth | default 150 }}" />
         {{- end }}
         <h1>{{ .title | default site.Title | markdownify }}</h1>

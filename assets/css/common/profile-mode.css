@@ -90,8 +90,11 @@
 }
 
 .profile img {
-    border-radius: 50%;
-    border: 1px solid var(--tertiary);
+    width: auto;
+    height: 160px;
+    max-width: min(320px, 90vw);
+    background: transparent;
+    border: 0;
 }
 
 .buttons {
@@ -132,6 +135,10 @@
     .profile .social-icons a svg {
         width: 30px;
         height: 30px;
+    }
+
+    .profile img {
+        height: 130px;
     }
 }
 
