@@ -1,15 +1,13 @@
 ---
 title: "Information Bottleneck under Perfect Privacy" 
 date: 2026-08-11
-tags: ["information bottleneck","perfect privacy","Privacy-utility trade-off", "ADMM","convergence rate analysis","mutual information"]
+tags: ["information bottleneck","perfect privacy","privacy-utility trade-off", "ADMM","convergence rate analysis","mutual information"]
 author: ["Junle Zhong","Mohamad Assaad","Sreejith Sreekumar"]
 description: "This paper studies the information bottleneck problem under a perfect privacy constraint and develops an ADMM-based method with convergence guarantees." 
 summary: "We study the information bottleneck problem under perfect privacy, focusing on the active-rate regime and an ADMM-based method with convergence guarantees." 
 editPost:
     URL: "https://arxiv.org/abs/2608.11003"
     Text: "arXiv preprint"
-
----
 
 ---
 

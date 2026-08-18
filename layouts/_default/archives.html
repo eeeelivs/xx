@@ -28,6 +28,11 @@
       {{- if eq .Kind "page" }}
       <div class="archive-entry">
         <h3 class="archive-entry-title entry-hint-parent">
+          {{- $sectionLabel := .Type | singularize | humanize }}
+          {{- if eq .Type "publications" }}
+          {{- $sectionLabel = "Publication" }}
+          {{- end }}
+          <span class="archive-entry-section">{{ $sectionLabel }}</span>
           {{- .Title | markdownify }}
           {{- if .Draft }}
           <span class="entry-hint" title="Draft">

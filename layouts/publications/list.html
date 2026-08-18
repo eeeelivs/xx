@@ -22,59 +22,93 @@
 </div>
 
 <section class="publication-view" data-publication-panel="date">
-  {{- range $pages }}
-    {{- partial "publication_entry.html" . }}
-  {{- end }}
+  <div class="publication-layout">
+    <nav class="publication-side-nav" aria-label="Publication years">
+      {{- range $pages.GroupByDate "2006" }}
+        {{- if ne .Key "0001" }}
+        <a href="#publications-year-{{ .Key }}">{{ .Key }}</a>
+        {{- end }}
+      {{- end }}
+    </nav>
+    <div class="publication-list">
+      {{- range $pages.GroupByDate "2006" }}
+        {{- if ne .Key "0001" }}
+        <h2 class="publication-group-title" id="publications-year-{{ .Key }}">{{ .Key }}</h2>
+        {{- range .Pages }}
+          {{- partial "publication_entry.html" . }}
+        {{- end }}
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
 </section>
 
 <section class="publication-view" data-publication-panel="type" hidden>
-  {{- $preprint := newScratch }}
+  {{- $typeNav := newScratch }}
   {{- range $pages }}
     {{- $status := lower (default "" .Params.editPost.Text) }}
-    {{- if or (in $status "preprint") (in $status "working") }}
-      {{- if not ($preprint.Get "shown") }}
-      <h2 class="publication-group-title">Preprints</h2>
-      {{- $preprint.Set "shown" true }}
-      {{- end }}
-      {{- partial "publication_entry.html" . }}
-    {{- end }}
+    {{- if or (in $status "preprint") (in $status "working") }}{{- $typeNav.Set "preprint" true }}{{- end }}
+    {{- if in $status "journal" }}{{- $typeNav.Set "journal" true }}{{- end }}
+    {{- if in $status "conference" }}{{- $typeNav.Set "conference" true }}{{- end }}
+    {{- if not (or (in $status "preprint") (in $status "working") (in $status "journal") (in $status "conference")) }}{{- $typeNav.Set "other" true }}{{- end }}
   {{- end }}
+  <div class="publication-layout">
+    <nav class="publication-side-nav" aria-label="Publication types">
+      {{- if ($typeNav.Get "preprint") }}<a href="#publication-type-preprints">Preprints</a>{{- end }}
+      {{- if ($typeNav.Get "journal") }}<a href="#publication-type-journals">Journal Articles</a>{{- end }}
+      {{- if ($typeNav.Get "conference") }}<a href="#publication-type-conferences">Conference Papers</a>{{- end }}
+      {{- if ($typeNav.Get "other") }}<a href="#publication-type-other">Other</a>{{- end }}
+    </nav>
+    <div class="publication-list">
+      {{- $preprint := newScratch }}
+      {{- range $pages }}
+        {{- $status := lower (default "" .Params.editPost.Text) }}
+        {{- if or (in $status "preprint") (in $status "working") }}
+          {{- if not ($preprint.Get "shown") }}
+          <h2 class="publication-group-title" id="publication-type-preprints">Preprints</h2>
+          {{- $preprint.Set "shown" true }}
+          {{- end }}
+          {{- partial "publication_entry.html" . }}
+        {{- end }}
+      {{- end }}
 
-  {{- $journal := newScratch }}
-  {{- range $pages }}
-    {{- $status := lower (default "" .Params.editPost.Text) }}
-    {{- if in $status "journal" }}
-      {{- if not ($journal.Get "shown") }}
-      <h2 class="publication-group-title">Journal Articles</h2>
-      {{- $journal.Set "shown" true }}
+      {{- $journal := newScratch }}
+      {{- range $pages }}
+        {{- $status := lower (default "" .Params.editPost.Text) }}
+        {{- if in $status "journal" }}
+          {{- if not ($journal.Get "shown") }}
+          <h2 class="publication-group-title" id="publication-type-journals">Journal Articles</h2>
+          {{- $journal.Set "shown" true }}
+          {{- end }}
+          {{- partial "publication_entry.html" . }}
+        {{- end }}
       {{- end }}
-      {{- partial "publication_entry.html" . }}
-    {{- end }}
-  {{- end }}
 
-  {{- $conference := newScratch }}
-  {{- range $pages }}
-    {{- $status := lower (default "" .Params.editPost.Text) }}
-    {{- if in $status "conference" }}
-      {{- if not ($conference.Get "shown") }}
-      <h2 class="publication-group-title">Conference Papers</h2>
-      {{- $conference.Set "shown" true }}
+      {{- $conference := newScratch }}
+      {{- range $pages }}
+        {{- $status := lower (default "" .Params.editPost.Text) }}
+        {{- if in $status "conference" }}
+          {{- if not ($conference.Get "shown") }}
+          <h2 class="publication-group-title" id="publication-type-conferences">Conference Papers</h2>
+          {{- $conference.Set "shown" true }}
+          {{- end }}
+          {{- partial "publication_entry.html" . }}
+        {{- end }}
       {{- end }}
-      {{- partial "publication_entry.html" . }}
-    {{- end }}
-  {{- end }}
 
-  {{- $other := newScratch }}
-  {{- range $pages }}
-    {{- $status := lower (default "" .Params.editPost.Text) }}
-    {{- if not (or (in $status "preprint") (in $status "working") (in $status "journal") (in $status "conference")) }}
-      {{- if not ($other.Get "shown") }}
-      <h2 class="publication-group-title">Other Publications</h2>
-      {{- $other.Set "shown" true }}
+      {{- $other := newScratch }}
+      {{- range $pages }}
+        {{- $status := lower (default "" .Params.editPost.Text) }}
+        {{- if not (or (in $status "preprint") (in $status "working") (in $status "journal") (in $status "conference")) }}
+          {{- if not ($other.Get "shown") }}
+          <h2 class="publication-group-title" id="publication-type-other">Other Publications</h2>
+          {{- $other.Set "shown" true }}
+          {{- end }}
+          {{- partial "publication_entry.html" . }}
+        {{- end }}
       {{- end }}
-      {{- partial "publication_entry.html" . }}
-    {{- end }}
-  {{- end }}
+    </div>
+  </div>
 </section>
 
 <script>
@@ -87,8 +121,38 @@
       document.querySelectorAll("[data-publication-panel]").forEach((panel) => {
         panel.hidden = panel.dataset.publicationPanel !== view;
       });
+      updatePublicationNav();
     });
   });
+
+  const updatePublicationNav = () => {
+    const panel = document.querySelector("[data-publication-panel]:not([hidden])");
+    if (!panel) return;
+
+    const links = Array.from(panel.querySelectorAll(".publication-side-nav a"));
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if (!links.length || !sections.length) return;
+
+    const offset = window.innerHeight * 0.3;
+    let current = sections[0];
+
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= offset) {
+        current = section;
+      }
+    });
+
+    links.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+    });
+  };
+
+  updatePublicationNav();
+  window.addEventListener("scroll", updatePublicationNav, { passive: true });
+  window.addEventListener("resize", updatePublicationNav);
 </script>
 
 {{- end }}

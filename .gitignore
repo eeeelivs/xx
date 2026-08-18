@@ -2,3 +2,7 @@
 public/
 resources/
 .hugo_build.lock
+
+# Unpublished local content
+content/courses/
+content/data/

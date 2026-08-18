@@ -14,6 +14,22 @@ body:has(.profile) .main {
     align-items: center;
 }
 
+body:not(:has(.profile)) .main {
+    animation: page-enter 420ms ease both;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 body {
     font-family: "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;

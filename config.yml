@@ -18,9 +18,6 @@ menu:
         - name: CV
           url: cv/
           weight: 2
-        - name: Data
-          url: data/
-          weight: 3
         - name: Tags
           url: tags/
           weight: 4
@@ -45,7 +42,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: ["books","courses","publications","data"]
+    MainSections: ["publications"]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -65,10 +62,8 @@ params:
               url: publications/
             - name: CV
               url: cv/
-            - name: Data
-              url: data/
-            # - name: Books
-            #   url: books/
+            # - name: Data
+            #   url: data/
             # - name: Courses
             #   url: courses/
             - name: Tags

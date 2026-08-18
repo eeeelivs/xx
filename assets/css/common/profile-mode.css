@@ -94,10 +94,14 @@
 }
 
 .button {
-    background: var(--tertiary);
+    background: linear-gradient(135deg, var(--tertiary), var(--tertiary));
     border-radius: var(--radius);
     margin: 6px;
     padding: 12px 16px;
+    transition:
+        background 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease;
 }
 
 .button-inner {
@@ -105,7 +109,9 @@
 }
 
 .button:hover {
-    background: var(--lightcolor);
+    background: linear-gradient(135deg, var(--lightcolor), var(--tertiary));
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
 }
 
 @media screen and (max-width: 768px) {
