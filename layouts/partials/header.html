@@ -130,3 +130,58 @@
         </div>
     </nav>
 </header>
+
+<script>
+    (function () {
+        const menu = document.getElementById("menu");
+        if (!menu) return;
+
+        function getPosition(item) {
+            return {
+                left: item.offsetLeft,
+                width: item.offsetWidth
+            };
+        }
+
+        function setIndicator(position) {
+            menu.style.setProperty("--menu-indicator-left", `${position.left}px`);
+            menu.style.setProperty("--menu-indicator-width", `${position.width}px`);
+        }
+
+        const active = menu.querySelector(".active");
+        if (active) {
+            menu.classList.add("is-positioning");
+            setIndicator(getPosition(active));
+            menu.classList.add("has-active");
+
+            requestAnimationFrame(() => {
+                menu.classList.remove("is-positioning");
+            });
+        }
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", (event) => {
+                const item = link.querySelector("span");
+                if (!item) return;
+
+                const url = new URL(link.href);
+                const opensNewContext = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target;
+                const isSameOrigin = url.origin === window.location.origin;
+
+                if (opensNewContext || !isSameOrigin || link.href === window.location.href) {
+                    setIndicator(getPosition(item));
+                    menu.classList.add("has-active");
+                    return;
+                }
+
+                event.preventDefault();
+                setIndicator(getPosition(item));
+                menu.classList.add("has-active");
+
+                window.setTimeout(() => {
+                    window.location.href = link.href;
+                }, 190);
+            });
+        });
+    })();
+</script>

@@ -99,10 +99,12 @@
     background: var(--tertiary);
     box-shadow: none !important;
     font-size: 15px;
+    transform-origin: center;
+    transition: transform 220ms ease;
 }
 
 .cv-download:hover {
-    background: var(--lightcolor);
+    transform: scale(1.20);
 }
 
 .post-content > p:first-child:has(a[href$=".pdf"]) {
@@ -119,10 +121,12 @@
     box-shadow: none !important;
     font-family: Avenir, "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 15px;
+    transform-origin: center;
+    transition: transform 220ms ease;
 }
 
 .post-content > p:first-child:has(a[href$=".pdf"]) a:hover {
-    background: var(--lightcolor);
+    transform: scale(1.08);
 }
 
 .main:has(.cv-layout) {
@@ -482,6 +486,19 @@
     direction: ltr;
 }
 
+.post-content h5 + .highlight,
+.post-content h5 + .highlight pre,
+.post-content h5 + .highlight pre code,
+.post-content h5 + .highlight .chroma {
+    background: transparent !important;
+    border: 0;
+    border-radius: 0;
+}
+
+.post-content h5 + .highlight pre code {
+    padding-inline: 0;
+}
+
 .post-content li > .highlight {
     margin-inline-end: 0;
 }
@@ -666,10 +683,15 @@
     font-size: 16px;
     line-height: 32px;
     background: var(--code-bg);
+    transform-origin: center;
+    transition:
+        color 180ms ease,
+        transform 220ms ease;
 }
 
 .post-tags a:hover {
-    background: var(--lightcolor);
+    color: var(--primary);
+    transform: scale(1.08);
 }
 
 .paginav a:hover {

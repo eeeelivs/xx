@@ -147,6 +147,17 @@
     margin-top: 0;
 }
 
+.publication-list .post-entry {
+    padding: 0 0 var(--content-gap);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.publication-list .post-entry:hover {
+    border: 0;
+}
+
 @media screen and (max-width: 800px) {
     .publication-layout {
         grid-template-columns: 1fr;

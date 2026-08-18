@@ -9,11 +9,11 @@
     padding: 3px 10px;
     background: var(--tertiary);
     border-radius: 6px;
-    transition: transform 0.1s;
+    transform-origin: center;
+    transition: transform 220ms ease;
     font-size: var(--homesize);
 }
 
 .terms-tags a:hover {
-    background: var(--lightcolor);
+    transform: scale(1.08);
 }
-
