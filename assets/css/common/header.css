@@ -1,7 +1,8 @@
 .nav {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-start;
+    align-items: center;
     margin-inline-start: auto;
     margin-inline-end: auto;
     line-height: var(--header-height);
@@ -24,7 +25,11 @@
 
 .logo a {
     font-size: var(--headersize);
-    font-weight: var(--semibold);
+    font-weight: 400;
+}
+
+.logo-name-strong {
+    font-weight: 800;
 }
 
 .logo a img, .logo a svg {
@@ -52,6 +57,8 @@ body:not(.dark) #sun {
 
 #menu {
     list-style: none;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
     word-break: keep-all;
     overflow-x: auto;
     white-space: nowrap;
@@ -90,4 +97,14 @@ body:not(.dark) #sun {
 
 .logo-switches {
     flex-wrap: inherit;
+    margin-inline-start: var(--gap);
+    margin-inline-end: var(--gap);
+}
+
+body:has(.profile) .logo {
+    display: none;
+}
+
+body:has(.profile) .logo-switches {
+    margin-inline-start: auto;
 }

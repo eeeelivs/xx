@@ -55,6 +55,7 @@ params:
           title: Junle ZHONG
           subtitle: "I am a Ph.D. student in the [Laboratory of Signals and Systems (L2S)](https://l2s.centralesupelec.fr/en/), [CentraleSupélec](https://www.centralesupelec.fr/), [Université Paris-Saclay](https://www.universite-paris-saclay.fr/en/), France. My research interests include information theory, resource allocation of the wireless networks. I am working under the supervision of Prof. [Mohamad Assaad](https://l2s.centralesupelec.fr/en/u/assaad-mohamad/) and Dr. [Sreejith Sreekumar](https://sreejith-nair-sreekumar.github.io/)."
           imageUrl: "profile.PNG"
+          imageDarkUrl: "profile2.PNG"
           imageWidth: 160
           imageHeight: 160
           buttons:
@@ -89,13 +90,17 @@ params:
 
     assets:
         disableScrollBarStyle: true
+        favicon: jz-favicon.ico
+        favicon16x16: jz-favicon-16x16.png
+        favicon32x32: jz-favicon-32x32.png
+        apple_touch_icon: jz-apple-touch-icon.png
     cover:
         hiddenInList: false
         hiddenInSingle: true
     label:
       text: "Junle ZHONG"
-      icon: favicon.ico
-      iconHeight: 18
+      icon: jz-logo.png
+      iconHeight: 30
 
 markup:
     goldmark:

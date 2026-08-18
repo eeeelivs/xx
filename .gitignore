@@ -3,6 +3,11 @@ public/
 resources/
 .hugo_build.lock
 
+# macOS and editor files
+.DS_Store
+**/.DS_Store
+.vscode/
+
 # Unpublished local content
 content/courses/
 content/data/

@@ -14,8 +14,6 @@ editPost:
 ##### Download
 
 + <a href="zhong2026_information_bottleneck_perfect_privacy.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
-<!-- + [Online appendix](appendix1.pdf) -->
-<!-- + [Code and data](https://github.com/pmichaillat/feru) -->
 
 ---
 
@@ -38,10 +36,3 @@ primaryClass={cs.IT},
 url={https://arxiv.org/abs/2608.11003}, 
 }
 ```
-
-<!-- ---
-
-##### Related material
-
-+ [Presentation slides](presentation1.pdf)
-+ [Summary of the paper](https://www.penguinrandomhouse.com/books/110403/unusual-uses-for-olive-oil-by-alexander-mccall-smith/) -->
