@@ -4,6 +4,79 @@
     max-width: calc(var(--main-width) + var(--gap) * 2);
     margin: auto;
     padding: var(--gap);
+    width: 100%;
+}
+
+body:has(.profile) .main {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+body {
+    font-family: "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+.logo a,
+#menu a,
+.button,
+.publication-toggle,
+.social-icons,
+.entry-footer,
+.post-meta,
+.cv-date {
+    font-family: Avenir, "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+body,
+.nav,
+.footer,
+.main,
+.post-entry,
+.cv-section,
+.button,
+.publication-toggle,
+.terms-tags a,
+.post-tags a,
+#searchbox input {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+a,
+svg {
+    transition:
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        text-decoration-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
 
 .page-header h1 {

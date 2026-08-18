@@ -1,5 +1,5 @@
-baseURL: "https://pascalmichaillat.org/hugo-website/" 
-title: Moritz-Maria von Igelfeld
+baseURL: "http://localhost:1315/hugo-website/" 
+title: Junle ZHONG
 theme: PaperMod
 
 enableInlineShortcodes: true
@@ -12,30 +12,31 @@ taxonomies:
 
 menu:
     main:
-        - name: Books
-          url: books/
-          weight: 5 
-        - name: Papers
-          url: papers/
+        - name: Publications
+          url: publications/
+          weight: 1
+        - name: CV
+          url: cv/
           weight: 2
-        - name: Courses
-          url: courses/
-          weight: 3
         - name: Data
           url: data/
-          weight: 4 
-        - name: Blog
-          url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
-          weight: 6
+          weight: 3
+        - name: Tags
+          url: tags/
+          weight: 4
+        - name: Archive
+          url: archive/
+          weight: 5
+
 
 params:
-    description: "This website hosts Moritz-Maria von Igelfeld's research papers, books, course materials, data, curriculum vitae, and contact information."
-    author: Moritz-Maria von Igelfeld
+    description: "This website hosts Junle ZHONG's publications, curriculum vitae, and contact information."
+    author: Junle ZHONG
     # googleAnalyticsID: "G-XXXXX"
     DateFormat: "January 2006"
     defaultTheme: light
     hideFooter: false
-    disableThemeToggle: true
+    disableThemeToggle: false
     ShowShareButtons: false
     ShowReadingTime: false
     disableSpecial1stPost: true
@@ -44,7 +45,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: ["books","courses","papers","data"]
+    MainSections: ["books","courses","publications","data"]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -54,50 +55,44 @@ params:
     math: true
     profileMode:
           enabled: true
-          title: Professor Dr von Igelfeld
-          subtitle: "I am a Professor in the Institute of Romance Philology at the University of Regensburg, Germany. My research focuses on Portuguese irregular verbs. I was a doctoral student of Professor Dr Dieter Vogelsang in Munich, and later a second assistant of Professor Walter Schoeffler-Henschell at the University of Wiesbaden."
+          title: Junle ZHONG
+          subtitle: "I am a Ph.D. student in the [Laboratory of Signals and Systems (L2S)](https://l2s.centralesupelec.fr/en/), [CentraleSupélec](https://www.centralesupelec.fr/), [Université Paris-Saclay](https://www.universite-paris-saclay.fr/en/), France. My research interests include information theory, resource allocation of the wireless networks. I am working under the supervision of Prof. [Mohamad Assaad](https://l2s.centralesupelec.fr/en/u/assaad-mohamad/) and Dr. [Sreejith Sreekumar](https://sreejith-nair-sreekumar.github.io/)."
           imageUrl: "picture.jpeg"
           imageWidth: 160
           imageHeight: 160
           buttons:
-            - name: Papers
-              url: papers/
+            - name: Publications
+              url: publications/
+            - name: CV
+              url: cv/
             - name: Data
               url: data/
-            - name: Books
-              url: books/
-            - name: Courses
-              url: courses/
+            # - name: Books
+            #   url: books/
+            # - name: Courses
+            #   url: courses/
             - name: Tags
               url: tags/
             - name: Archive
               url: archive/
-            - name: Blog
-              url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
+
 
     socialIcons:
-        - name: CV
-          url: cv.pdf
         - name: Email
-          url: mailto:user@gmail.com
-        - name: Zoom
-          url: https://www.zoom.us/my/user
+          url: mailto:junle.zhong@centralesupelec.fr
         - name: Location
           url: location/
-        - name: Office Hours
-          url: officehours/
+        # - name: Office Hours
+        #   url: officehours/
         - name: Google Scholar
-          url: https://scholar.google.com/citations?user=user
+          url: https://scholar.google.hk/citations?user=wkbBncwAAAAJ&hl=zh-CN&inst=14444354877591788330&oi=ao
+        - name: ORCID
+          url: https://orcid.org/0009-0008-3547-3701
+        - name: Linkedin
+          url: https://www.linkedin.com/in/junle-zhong
         - name: GitHub
-          url: https://github.com/user
-        - name: YouTube
-          url: https://www.youtube.com/@user
-        - name: Substack
-          url: https://user.substack.com
-        - name: Twitter
-          url: https://x.com/user
-        - name: Bluesky
-          url: https://bsky.app/profile/user.bsky.social
+          url: https://github.com/eeeelivs
+
 
     assets:
         disableScrollBarStyle: true
@@ -105,7 +100,7 @@ params:
         hiddenInList: false
         hiddenInSingle: true
     label:
-      text: "Moritz-Maria von Igelfeld"
+      text: "Junle ZHONG"
       icon: favicon.ico
       iconHeight: 18
 

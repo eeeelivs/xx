@@ -6,28 +6,27 @@ description: "Professor Dr von Igelfeld's mailing and office addresses at the In
 
 ---
 
----
+<!-- ---
 
 #### Mailing address
 
 Professor Dr von Igelfeld  
 Institute of Romance Philology  
 University of Regensburg  
-Regensburg, Germany
+Regensburg, Germany -->
 
----
+<!-- ---
 
 #### Office address
 
 Room 133  
 Institute of Romance Philology  
-University of Regensburg
+University of Regensburg -->
 
 ---
 
 #### Office location
 
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10470.896334563153!2d12.085487114429176!3d48.99680799095555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479fc1126394f30f%3A0xb4c5000594ee5334!2sUniversity%20of%20Regensburg!5e0!3m2!1sen!2sus!4v1714871932562!5m2!1sen!2sus" 
-width="700" height="500" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.8186776352236!2d2.161253376696053!3d48.70894657131223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e67ff590376341%3A0xf8efd8f83d63ab2d!2sCentralesup%C3%A9lec%20-%20B%C3%A2timent%20Br%C3%A9guet%20-%20Universit%C3%A9%20Paris%20Saclay!5e0!3m2!1sen!2sfr!4v1786987943336!5m2!1sen!2sfr" 
+width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 

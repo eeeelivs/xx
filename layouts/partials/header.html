@@ -121,6 +121,7 @@
                 {{- end }}
             </div>
         </div>
+        {{- if not .IsHome }}
         {{- $currentPage := . }}
         <ul id="menu">
             {{- range site.Menus.main }}
@@ -147,5 +148,6 @@
             </li>
             {{- end }}
         </ul>
+        {{- end }}
     </nav>
 </header>

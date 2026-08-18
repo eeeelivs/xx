@@ -12,12 +12,8 @@
     {{- with site.Params.footer.text }}
     {{ . | markdownify }}
     {{- print " · "}}
-    {{- end }}    
-    <span>
-    Made with 
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">hugo</a>, <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">papermod</a>, &amp;
-        <a href="https://github.com/pmichaillat/hugo-website/" rel="noopener" target="_blank">hugo-website</a>.
-    </span>
+    {{- end }}
+    <span>Last updated: {{ now | time.Format "January 2, 2006" }}</span>
 </footer>
 {{- end }}
 
