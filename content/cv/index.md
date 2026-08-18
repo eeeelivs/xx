@@ -6,14 +6,14 @@ url: "/cv/"
 description: "Curriculum vitae of Junle ZHONG."
 ---
 
-<a href="/hugo-website/CV_Junle_ZHONG.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+<a href="/CV_Junle_ZHONG.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
 
 # Junle ZHONG
 
 ## Contact
 
 - Email: junle.zhong@centralesupelec.fr
-- Web: https://junlezhong.github.io/
+- Web: https://eeeelivs.github.io/
 <!-- - Location: Paris-Saclay, France -->
 
 ## Education

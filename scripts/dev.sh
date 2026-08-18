@@ -19,5 +19,5 @@ echo "Starting CV PDF watcher..."
 "$PYTHON" scripts/watch_cv_pdf.py &
 PDF_WATCH_PID=$!
 
-echo "Starting Hugo server at http://localhost:${PORT}/hugo-website/"
-"$HUGO" server --port "$PORT" --noBuildLock --ignoreCache --disableFastRender
+echo "Starting Hugo server at http://localhost:${PORT}/"
+"$HUGO" server --port "$PORT" --baseURL "http://localhost:${PORT}/" --noBuildLock --ignoreCache --disableFastRender
