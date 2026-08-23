@@ -105,6 +105,7 @@ body:not(.dark) #sun {
 }
 
 #menu a {
+    font-family: Georgia, "Times New Roman", Times, serif;
     font-size: var(--headersize);
     font-weight: 400;
 }

@@ -27,7 +27,7 @@ menu:
 
 
 params:
-    description: "This website hosts Junle ZHONG's publications, curriculum vitae, and contact information."
+    description: "Junle ZHONG is a Ph.D. student at CentraleSupélec, Université Paris-Saclay, working on information theory and resource allocation of the wireless networks."
     author: Junle ZHONG
     # googleAnalyticsID: "G-XXXXX"
     DateFormat: "January 2006"

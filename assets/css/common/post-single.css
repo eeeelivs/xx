@@ -19,6 +19,11 @@
     font-size: 15px;
 }
 
+.post-meta strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
 .post-meta .i18n_list li {
     display: inline-flex;
     list-style: none;
@@ -563,6 +568,15 @@
 
 .post-content iframe {
     max-width: 100%;
+}
+
+.post-content iframe.map-embed {
+    border-radius: var(--radius);
+    transition: filter 220ms ease;
+}
+
+.dark .post-content iframe.map-embed {
+    filter: invert(0.88) hue-rotate(180deg) saturate(0.75) brightness(0.9) contrast(0.9);
 }
 
 .post-content img {

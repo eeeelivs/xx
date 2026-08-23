@@ -2,8 +2,21 @@
 {{- $author := (.Params.author | default site.Params.author) }}
 {{- $author_type := (printf "%T" $author) }}
 {{- if (or (eq $author_type "[]string") (eq $author_type "[]interface {}")) }}
-{{- (delimit $author ",&thinsp;" | safeHTML ) }}
+{{- range $index, $name := $author }}
+{{- if $index }},&thinsp;{{ end -}}
+{{- $plainName := printf "%s" $name -}}
+{{- if or (eq $plainName "Junle Zhong") (eq $plainName "Junle ZHONG") -}}
+<strong>{{ $plainName }}</strong>
+{{- else -}}
+{{- $plainName -}}
+{{- end -}}
+{{- end }}
 {{- else }}
-{{- $author }}
+{{- $plainAuthor := printf "%s" $author -}}
+{{- if or (eq $plainAuthor "Junle Zhong") (eq $plainAuthor "Junle ZHONG") -}}
+<strong>{{ $plainAuthor }}</strong>
+{{- else -}}
+{{- $plainAuthor -}}
+{{- end }}
 {{- end }}
 {{- end -}}
